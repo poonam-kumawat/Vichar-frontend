@@ -1,83 +1,55 @@
-<div class="LoginPage">
-    <div class="bg-[#faf8ff] h-screen">
-        <div class="flex justify-center items-center">
-            <div class="bg-[#fff] md:w-[500px] m-4 p-6 md:p-10 absolute top-[100px] shadow-md rounded-md">
-                <div class="grid gap-4 justify-center">
-                <div class="flex justify-center items-center"><img src="../../../assets/images/vichar.png" class="h-[30px] text-center"></div>
-                <p class="text-center text-[18px] text-[#828282]">Dive into Ideas. Connect, Create, and Inspire on Vichar!</p>
-                </div>
-                <div class="mt-6">
-                    <form [formGroup]="loginForm">  
-                        <div class="grid gap-4"> 
-                        <div class="grid gap-1">              
-                        <input class="focus:outline-none border-[1px] p-2 rounded-[5px] border-[#ddd]" formControlName="email" type="email" placeholder="Email">
-                        <p class="text-red-600" *ngIf="loginForm.hasError('required','email') && loginForm.controls['email'].dirty"
+<div class="LoginPage min-h-screen grid md:grid-cols-2 bg-[#faf8ff] dark:bg-[#110f1c]">
+    <!-- brand panel -->
+    <div class="hidden md:flex flex-col justify-between p-12 bg-gradient-to-br from-[#6A4EE9] via-[#7b5ff0] to-[#a78bfa] text-white relative overflow-hidden">
+        <div class="absolute -top-24 -right-24 w-[320px] h-[320px] rounded-full bg-white/10"></div>
+        <div class="absolute -bottom-32 -left-20 w-[380px] h-[380px] rounded-full bg-white/10"></div>
+        <img src="../../../assets/images/vichar.png" class="h-[32px] w-fit brightness-0 invert relative">
+        <img src="../../../assets/images/blogging-animate.svg" class="max-h-[380px] mx-auto relative" alt="">
+        <div class="relative">
+            <h2 class="mb-3">Welcome back!</h2>
+            <p class="text-lg text-white/85">Dive into ideas. Connect, create and inspire on Vichar.</p>
+        </div>
+    </div>
+
+    <!-- form -->
+    <div class="flex items-center justify-center p-4 md:p-12">
+        <div class="w-full max-w-[440px] bg-white dark:bg-[#1b1830] border border-[#eee9ff] dark:border-[#2c2747] rounded-2xl shadow-xl shadow-[#6A4EE9]/10 p-6 md:p-10">
+            <img src="../../../assets/images/vichar.png" class="md:hidden h-[30px] mx-auto mb-6 dark:brightness-[1.7]">
+            <h3 class="text-[#282424] dark:text-[#ece9f6] mb-1">Log in</h3>
+            <p class="text-[#828282] dark:text-[#a09cb8] mb-8">Good to see you again. Pick up where you left off.</p>
+
+            <form [formGroup]="loginForm">
+                <div class="grid gap-5">
+                    <div class="grid gap-1">
+                        <label class="text-sm font-semibold text-[#5f5f5f] dark:text-[#cfc9e8]">Email</label>
+                        <input class="auth-input" formControlName="email" type="email" placeholder="you@example.com">
+                        <p class="text-red-600 text-sm" *ngIf="loginForm.hasError('required','email') && loginForm.controls['email'].dirty"
                             >Email is required to login and write your Vichar</p>
-                        <p class="text-red-600" *ngIf="loginForm.hasError('email','email')">It's not correct way to write, please write valid email</p>
-                        </div>
-                        <div class="grid gap-1 inner-addon right-addon">
-                        <!-- <input class="focus:outline-none border-[1px] p-2 rounded-[5px] border-[#ddd]" formControlName="password" type="password" placeholder="Password"> -->
-                                <div class="input-group col-6 mx-auto">
-                                <input name="password"  formControlName="password" [type]="showPassword ? 'text' : 'password'" class="form-control pwd-control border-[#ddd] border-[1px] p-2 rounded-[5px] focus:outline-none focus:border-[#ffff]"
-                                    id="password-field" placeholder="Password">
-                                <div>
-                                    <svg [class.hide]="showPassword" class="eye w-[25px] h-[25px] fill-[#6A4EE9]  cursor-pointer hover:fill-[#282424]" (click)="showPassword = !showPassword">
-                                        <use href="../../../assets/images/eye-outline.svg#eye"></use>
-                                    </svg>
-                                    <svg [class.hide]="!showPassword"  class="eye-off w-[25px] h-[25px] fill-[#6A4EE9]  cursor-pointer hover:fill-[#282424]" (click)="showPassword = !showPassword">
-                                        <use href="../../../assets/images/eye-off-outline.svg#eye-off"></use>
-                                    </svg>                                  
-                                </div>
-                            
-                        </div>
-
-                        <p *ngIf="loginForm.hasError('required','password') && loginForm.controls['password'].dirty"
-                            class="text-red-600">Just a small step fill the password please</p>
-                            </div>
-                        <button class="bg-[#6A4EE9] hover:bg-[#282424] text-white font-bold py-2 px-4 rounded"  (click)="login()" type="submit">Login</button>
-                  
+                        <p class="text-red-600 text-sm" *ngIf="loginForm.hasError('email','email')">It's not correct way to write, please write valid email</p>
                     </div>
-                    </form>
-
+                    <div class="grid gap-1 inner-addon right-addon">
+                        <label class="text-sm font-semibold text-[#5f5f5f] dark:text-[#cfc9e8]">Password</label>
+                        <div class="input-group col-6 mx-auto">
+                            <input name="password" formControlName="password" [type]="showPassword ? 'text' : 'password'"
+                                class="form-control pwd-control auth-input" id="password-field" placeholder="Password">
+                            <div>
+                                <svg [class.hide]="showPassword" class="eye w-[22px] h-[22px] fill-[#6A4EE9] cursor-pointer hover:fill-[#282424]" (click)="showPassword = !showPassword">
+                                    <use href="../../../assets/images/eye-outline.svg#eye"></use>
+                                </svg>
+                                <svg [class.hide]="!showPassword" class="eye-off w-[22px] h-[22px] fill-[#6A4EE9] cursor-pointer hover:fill-[#282424]" (click)="showPassword = !showPassword">
+                                    <use href="../../../assets/images/eye-off-outline.svg#eye-off"></use>
+                                </svg>
+                            </div>
+                        </div>
+                        <p *ngIf="loginForm.hasError('required','password') && loginForm.controls['password'].dirty"
+                            class="text-red-600 text-sm">Just a small step fill the password please</p>
+                    </div>
+                    <button class="mt-2 bg-[#6A4EE9] hover:bg-[#282424] text-white font-bold py-3 px-4 rounded-full shadow-md shadow-[#6A4EE9]/30 transition-colors" (click)="login()" type="submit">Login</button>
                 </div>
-             
-                <p class="text-center text-[14px] mt-8">Don't have account Let's <span class="text-[#6A4EE9] underline cursor-pointer" (click)="onResgister()">Register Vichar</span></p>
-            </div>
-            
+            </form>
+
+            <p class="text-center text-[14px] mt-8 text-[#5f5f5f] dark:text-[#a09cb8]">Don't have an account?
+                <span class="text-[#6A4EE9] dark:text-[#b9a8ff] font-semibold cursor-pointer hover:underline" (click)="onResgister()">Register on Vichar</span></p>
         </div>
     </div>
 </div>
-
-
-
-
-
-
-
-<!-- <form [formGroup]="loginForm">
-   
-    <input formControlName="email" type="email" placeholder="Email"><br><br>
-    <span *ngIf="loginForm.hasError('required','email') && loginForm.controls['email'].dirty"
-        style="color:red">required</span><br><br>
-    <span *ngIf="loginForm.hasError('email','email') " style="color:red">email is invalid</span><br>
-    <input formControlName="password" type="password" placeholder="Password"><br><br>
-    <span *ngIf="loginForm.hasError('required','password') && loginForm.controls['password'].dirty"
-        style="color:red">required</span><br><br>
-      <button (click)="login()" type="submit">Login</button>
-
-
-    </form> -->
-
-
-<!-- 
-<div class="flex justify-center p-10">
-    <div id="g_id_onload" data-client_id="80200947676-gmvfbgc1pm3v2das68roah9mfqfoodq5.apps.googleusercontent.com"
-        data-context="signin" data-ux_mode="popup" data-login_uri="http://localhost:5000/api/user/login/google"
-        data-auto_prompt="false">
-    </div>
-    
-    <div class="g_id_signin" data-type="standard" data-shape="pill" data-theme="outline" data-text="signin_with"
-        data-size="large" data-logo_alignment="left">
-    </div>
-    </div>
- -->

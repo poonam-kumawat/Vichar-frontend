@@ -107,3 +107,15 @@
     line-height: 32px;
     letter-spacing: -0.003em;
 }
+.article-body {
+    color: #2f2b3a;
+}
+/* blog HTML comes in via innerHtml, so it needs ::ng-deep to be styled */
+.article-body ::ng-deep p {
+    font-size: 20px;
+    line-height: 1.8;
+    margin-bottom: 1.4em;
+}
+:host-context(.dark) .article-body {
+    color: #d9d5e8;
+}

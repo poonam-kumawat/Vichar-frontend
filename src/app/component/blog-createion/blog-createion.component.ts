@@ -147,6 +147,9 @@ export class BlogCreateionComponent implements OnInit {
   }
   isOpen = false;
 
+  onGoHome() {
+    this.router.navigate(['/']);
+  }
   toggleDropdown() {
     this.isOpen = !this.isOpen;
   }

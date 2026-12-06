@@ -5,11 +5,21 @@ import { Router } from '@angular/router';
 import { AuthService } from '../../service/auth.service';
 import { CreatorsComponent } from '../creators/creators.component';
 import { SkeletonLoaderComponent } from '../skeleton-loader/skeleton-loader.component';
+import { ThemeToggleComponent } from '../theme-toggle/theme-toggle.component';
+import { FooterComponent } from '../footer/footer.component';
+import { ReadTimePipe } from '../../pipes/read-time.pipe';
 
 @Component({
   selector: 'app-blogs-dashboard',
   standalone: true,
-  imports: [CommonModule, CreatorsComponent, SkeletonLoaderComponent],
+  imports: [
+    CommonModule,
+    CreatorsComponent,
+    SkeletonLoaderComponent,
+    ThemeToggleComponent,
+    FooterComponent,
+    ReadTimePipe,
+  ],
   templateUrl: './blogs-dashboard.component.html',
   styleUrl: './blogs-dashboard.component.css',
 })
@@ -26,7 +36,7 @@ export class BlogsDashboardComponent implements OnInit {
     this.ongetBlogs(this.currentPage);
   }
   isSkeleton = true;
-  blogsData: any;
+  blogsData: any = [];
   currentPage: number = 1;
   totalPages: any;
   limit: number = 9;

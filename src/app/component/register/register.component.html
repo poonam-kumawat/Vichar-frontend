@@ -1,95 +1,93 @@
-<div class="bg-[#faf8ff] h-screen">
-    <div class="flex justify-center items-center">
-        <div class="bg-[#fff] md:w-[500px] m-4 p-6 md:p-10 absolute top-[80px] md:top-[50px]   shadow-md rounded-md">
-            <div class="grid gap-4 justify-center">
-                <div class="flex justify-center items-center"><img src="../../../assets/images/vichar.png"
-                        class="h-[30px] text-center"></div>
-                <p class="text-center text-[18px] text-[#828282]">Where Thoughts Take Flight. Your Journey Begins with
-                    Vichar!
-                </p>
-            </div>
-            <div class="mt-6">
-                <form [formGroup]="registeration">
-
-                    <div class="grid gap-4">
-                        <div class="grid gap-1">
-                            <input class="focus:outline-none border-[1px] p-2 rounded-[5px] border-[#ddd]"
-                                formControlName="name" type="text" placeholder="Name">
-                            <p *ngIf="registeration.hasError('required','name') && registeration.controls['name'].touched"
-                                style="color:red">Name is required</p>
-                        </div>
-                        <div class="grid gap-1">
-                            <input class="focus:outline-none border-[1px] p-2 rounded-[5px] border-[#ddd]"
-                                formControlName="email" type="email" placeholder="Email">
-                            <p *ngIf="registeration.hasError('required','email') && registeration.controls['email'].touched"
-                                style="color:red">Email is required</p>
-                            <p *ngIf="registeration.hasError('email','email') " style="color:red">email is invalid</p>
-                        </div>
-
-                        <div class="grid gap-1 inner-addon right-addon">
-                            <!-- <input class="focus:outline-none border-[1px] p-2 rounded-[5px] border-[#ddd]"
-                                formControlName="password" type="password" placeholder="Password"> -->
-
-                            <div class="input-group col-6 mx-auto">
-                                <input name="password" [type]="showPassword ? 'text' : 'password'"
-                                    class="form-control pwd-control border-[#ddd] border-[1px] p-2 rounded-[5px] focus:outline-none focus:border-[#ffff]"
-                                    id="password-field" placeholder="Password" formControlName="password">
-                                <div>
-                                    <svg [class.hide]="showPassword"
-                                        class="eye w-[25px] h-[25px] fill-[#6A4EE9]  cursor-pointer hover:fill-[#282424]"
-                                        (click)="showPassword = !showPassword">
-                                        <use href="../../../assets/images/eye-outline.svg#eye"></use>
-                                    </svg>
-                                    <svg [class.hide]="!showPassword"
-                                        class="eye-off w-[25px] h-[25px] fill-[#6A4EE9]  cursor-pointer hover:fill-[#282424]"
-                                        (click)="showPassword = !showPassword">
-                                        <use href="../../../assets/images/eye-off-outline.svg#eye-off"></use>
-                                    </svg>
-                                </div>
-
-                            </div>
-                            <p *ngIf="registeration.hasError('required','password') && registeration.controls['password'].touched"
-                                style="color:red">Password is required</p>
-                        </div>
-                        <div class="grid gap-1 inner-addon right-addon">
-                            <!-- <input class="focus:outline-none border-[1px] p-2 rounded-[5px] border-[#ddd]"
-                                formControlName="confirmPassword" type="password" placeholder="Confirm Password"> -->
-
-                            <div class="input-group col-6 mx-auto">
-                                <input name="password" [type]="showConfirmedPassword ? 'text' : 'password'"
-                                    formControlName="confirmPassword"
-                                    class="form-control pwd-control border-[#ddd] border-[1px] p-2 rounded-[5px] focus:outline-none focus:border-[#ffff]"
-                                    id="password-field" placeholder="Confirm Password">
-                                <div>
-                                    <svg [class.hide]="showConfirmedPassword"
-                                        class="eye w-[25px] h-[25px] fill-[#6A4EE9]  cursor-pointer hover:fill-[#282424]"
-                                        (click)="showConfirmedPassword = !showConfirmedPassword">
-                                        <use href="../../../assets/images/eye-outline.svg#eye"></use>
-                                    </svg>
-                                    <svg [class.hide]="!showConfirmedPassword"
-                                        class="eye-off w-[25px] h-[25px] fill-[#6A4EE9]  cursor-pointer hover:fill-[#282424]"
-                                        (click)="showConfirmedPassword = !showConfirmedPassword">
-                                        <use href="../../../assets/images/eye-off-outline.svg#eye-off"></use>
-                                    </svg>
-                                </div>
-
-                            </div>
-                            <p *ngIf="registeration.hasError('required','confirmPassword') && registeration.controls['confirmPassword'].touched"
-                                style="color:red">required</p>
-                            <p *ngIf="registeration.hasError('confirmPasswordValidator','confirmPassword') "
-                                style="color:red">password did
-                                not match</p>
-                        </div>
-                        <button class="bg-[#6A4EE9] hover:bg-[#282424] text-white font-bold py-2 px-4 rounded"
-                            (click)="register()" type="submit">Submit</button>
-                    </div>
-                </form>
-
-            </div>
-
-            <p class="text-center text-[14px] mt-4">Already have account? <span
-                    class="text-[#6A4EE9] underline cursor-pointer" (click)="onLogin()">Login Vichar</span></p>
+<div class="min-h-screen grid md:grid-cols-2 bg-[#faf8ff] dark:bg-[#110f1c]">
+    <!-- brand panel -->
+    <div class="hidden md:flex flex-col justify-between p-12 bg-gradient-to-br from-[#6A4EE9] via-[#7b5ff0] to-[#a78bfa] text-white relative overflow-hidden">
+        <div class="absolute -top-24 -right-24 w-[320px] h-[320px] rounded-full bg-white/10"></div>
+        <div class="absolute -bottom-32 -left-20 w-[380px] h-[380px] rounded-full bg-white/10"></div>
+        <img src="../../../assets/images/vichar.png" class="h-[32px] w-fit brightness-0 invert relative">
+        <img src="../../../assets/images/insert-block-animate.svg" class="max-h-[380px] mx-auto relative" alt="">
+        <div class="relative">
+            <h2 class="mb-3">Where thoughts take flight</h2>
+            <p class="text-lg text-white/85">Join a community of writers and readers. Your journey begins with Vichar.</p>
         </div>
+    </div>
 
+    <!-- form -->
+    <div class="flex items-center justify-center p-4 md:p-12">
+        <div class="w-full max-w-[440px] bg-white dark:bg-[#1b1830] border border-[#eee9ff] dark:border-[#2c2747] rounded-2xl shadow-xl shadow-[#6A4EE9]/10 p-6 md:p-10">
+            <img src="../../../assets/images/vichar.png" class="md:hidden h-[30px] mx-auto mb-6 dark:brightness-[1.7]">
+            <h3 class="text-[#282424] dark:text-[#ece9f6] mb-1">Create your account</h3>
+            <p class="text-[#828282] dark:text-[#a09cb8] mb-8">It takes less than a minute.</p>
+
+            <form [formGroup]="registeration">
+                <div class="grid gap-4">
+                    <div class="grid gap-1">
+                        <label class="text-sm font-semibold text-[#5f5f5f] dark:text-[#cfc9e8]">Name</label>
+                        <input class="auth-input" formControlName="name" type="text" placeholder="Your name">
+                        <p *ngIf="registeration.hasError('required','name') && registeration.controls['name'].touched"
+                            class="text-red-600 text-sm">Name is required</p>
+                    </div>
+                    <div class="grid gap-1">
+                        <label class="text-sm font-semibold text-[#5f5f5f] dark:text-[#cfc9e8]">Email</label>
+                        <input class="auth-input" formControlName="email" type="email" placeholder="you@example.com">
+                        <p *ngIf="registeration.hasError('required','email') && registeration.controls['email'].touched"
+                            class="text-red-600 text-sm">Email is required</p>
+                        <p *ngIf="registeration.hasError('email','email') " class="text-red-600 text-sm">email is invalid</p>
+                    </div>
+
+                    <div class="grid gap-1 inner-addon right-addon">
+                        <label class="text-sm font-semibold text-[#5f5f5f] dark:text-[#cfc9e8]">Password</label>
+                        <div class="input-group col-6 mx-auto">
+                            <input name="password" [type]="showPassword ? 'text' : 'password'"
+                                class="form-control pwd-control auth-input"
+                                id="password-field" placeholder="Password" formControlName="password">
+                            <div>
+                                <svg [class.hide]="showPassword"
+                                    class="eye w-[22px] h-[22px] fill-[#6A4EE9] cursor-pointer hover:fill-[#282424]"
+                                    (click)="showPassword = !showPassword">
+                                    <use href="../../../assets/images/eye-outline.svg#eye"></use>
+                                </svg>
+                                <svg [class.hide]="!showPassword"
+                                    class="eye-off w-[22px] h-[22px] fill-[#6A4EE9] cursor-pointer hover:fill-[#282424]"
+                                    (click)="showPassword = !showPassword">
+                                    <use href="../../../assets/images/eye-off-outline.svg#eye-off"></use>
+                                </svg>
+                            </div>
+                        </div>
+                        <p *ngIf="registeration.hasError('required','password') && registeration.controls['password'].touched"
+                            class="text-red-600 text-sm">Password is required</p>
+                    </div>
+                    <div class="grid gap-1 inner-addon right-addon">
+                        <label class="text-sm font-semibold text-[#5f5f5f] dark:text-[#cfc9e8]">Confirm password</label>
+                        <div class="input-group col-6 mx-auto">
+                            <input name="password" [type]="showConfirmedPassword ? 'text' : 'password'"
+                                formControlName="confirmPassword"
+                                class="form-control pwd-control auth-input"
+                                id="password-field" placeholder="Confirm Password">
+                            <div>
+                                <svg [class.hide]="showConfirmedPassword"
+                                    class="eye w-[22px] h-[22px] fill-[#6A4EE9] cursor-pointer hover:fill-[#282424]"
+                                    (click)="showConfirmedPassword = !showConfirmedPassword">
+                                    <use href="../../../assets/images/eye-outline.svg#eye"></use>
+                                </svg>
+                                <svg [class.hide]="!showConfirmedPassword"
+                                    class="eye-off w-[22px] h-[22px] fill-[#6A4EE9] cursor-pointer hover:fill-[#282424]"
+                                    (click)="showConfirmedPassword = !showConfirmedPassword">
+                                    <use href="../../../assets/images/eye-off-outline.svg#eye-off"></use>
+                                </svg>
+                            </div>
+                        </div>
+                        <p *ngIf="registeration.hasError('required','confirmPassword') && registeration.controls['confirmPassword'].touched"
+                            class="text-red-600 text-sm">required</p>
+                        <p *ngIf="registeration.hasError('confirmPasswordValidator','confirmPassword') "
+                            class="text-red-600 text-sm">password did not match</p>
+                    </div>
+                    <button class="mt-2 bg-[#6A4EE9] hover:bg-[#282424] text-white font-bold py-3 px-4 rounded-full shadow-md shadow-[#6A4EE9]/30 transition-colors"
+                        (click)="register()" type="submit">Create account</button>
+                </div>
+            </form>
+
+            <p class="text-center text-[14px] mt-6 text-[#5f5f5f] dark:text-[#a09cb8]">Already have an account?
+                <span class="text-[#6A4EE9] dark:text-[#b9a8ff] font-semibold cursor-pointer hover:underline" (click)="onLogin()">Login</span></p>
+        </div>
     </div>
 </div>

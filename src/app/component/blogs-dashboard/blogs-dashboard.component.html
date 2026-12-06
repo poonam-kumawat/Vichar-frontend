@@ -1,37 +1,53 @@
 <div class="main">
-    <div class="blogStart ">
-        <div class=" bg-[#fff] relative">
+    <div class="blogStart">
+        <div class="bg-gradient-to-b from-[#f5f2ff] to-[#fff] dark:from-[#1b1830] dark:to-[#110f1c] relative">
             <div class="max-w-[1830px] m-auto">
                 <div id="header"
-                    class="px-8 py-6 shadow-md bg-[#ffffff] md:mx-28 absolute top-8 right-2 left-2 md:right-16 md:left-16 rounded-[50px]">
-
+                    class="px-6 md:px-8 py-4 shadow-lg shadow-[#6A4EE9]/10 border border-[#eee9ff] bg-[#ffffff] dark:bg-[#1b1830] dark:border-[#2c2747] md:mx-28 absolute top-8 right-2 left-2 md:right-16 md:left-16 rounded-[50px]">
 
                     <div class="flex justify-between items-center">
                         <img (click)="onBlogPage()" src="../../../assets/images/vichar.png"
-                            class="h-[30px] cursor-pointer">
-                        <div class="flex justify-center gap-4 items-center">
-
-                            <svg class="w-[30px] h-[30px] fill-[#6A4EE9]  cursor-pointer hover:fill-[#282424]"
-                                (click)="onNewBlog()">
-                                <use href="../../../assets/images/pencil-box-outline.svg#pencil"></use>
-                            </svg>
+                            class="h-[30px] cursor-pointer dark:brightness-[1.7]">
+                        <div class="flex justify-center gap-3 items-center">
+                            <a class="hidden md:block no-underline not-italic font-semibold text-[#5f5f5f] hover:text-[#6A4EE9] dark:text-[#cfc9e8] cursor-pointer transition-colors"
+                                (click)="onCreators()">Creators</a>
+                            <app-theme-toggle></app-theme-toggle>
+                            <button (click)="onNewBlog()"
+                                class="flex items-center gap-2 bg-[#6A4EE9] hover:bg-[#282424] text-white font-semibold py-2 px-3 md:px-4 rounded-full transition-colors">
+                                <svg class="w-[18px] h-[18px] fill-white">
+                                    <use href="../../../assets/images/pencil-box-outline.svg#pencil"></use>
+                                </svg>
+                                <span class="hidden md:inline">Write</span>
+                            </button>
                             <div class="relative">
-                                <svg class="w-[30px] h-[30px] fill-[#6A4EE9] cursor-pointer hover:fill-[#282424]"
+                                <svg class="w-[34px] h-[34px] fill-[#6A4EE9] cursor-pointer hover:fill-[#282424] dark:hover:fill-[#b9a8ff]"
                                     (click)="toggleDropdown()">
                                     <use href="../../../assets/images/account-circle.svg#account"></use>
                                 </svg>
+                                <!-- click-away layer closes the menu -->
+                                <div *ngIf="isDropdownOpen" class="fixed inset-0 z-40" (click)="toggleDropdown()"></div>
                                 <div *ngIf="isDropdownOpen"
-                                    class="absolute right-0 mt-2 w-48 bg-white border border-gray-200 rounded-md shadow-lg z-50">
+                                    class="absolute right-0 mt-3 w-52 p-2 bg-white dark:bg-[#1b1830] border border-[#eee9ff] dark:border-[#2c2747] rounded-xl shadow-xl shadow-[#6A4EE9]/10 z-50">
                                     <a (click)="onProfileView()"
-                                        class="block px-4 py-2 text-gray-800 hover:bg-gray-100 cursor-pointer">Profile</a>
-                                    <a *ngIf="!authService.isLoggedIn()"
-                                        class="block px-4 py-2 text-gray-800 hover:bg-gray-100 cursor-pointer"
-                                        (click)="onLogin()">Login</a>
-
-                                    <a class="block px-4 py-2 text-gray-800 hover:bg-gray-100 cursor-pointer"
-                                        (click)="onSignUp()" *ngIf="!authService.isLoggedIn()">Sign Up</a>
+                                        class="flex items-center gap-3 px-3 py-2 rounded-lg no-underline not-italic text-[#282424] dark:text-[#ece9f6] hover:bg-[#f1edff] dark:hover:bg-[#2c2747] cursor-pointer">
+                                        <svg class="w-[20px] h-[20px] fill-[#6A4EE9]"><use href="../../../assets/images/account-circle.svg#account"></use></svg>
+                                        Profile</a>
+                                    <a (click)="onCreators()"
+                                        class="md:hidden flex items-center gap-3 px-3 py-2 rounded-lg no-underline not-italic text-[#282424] dark:text-[#ece9f6] hover:bg-[#f1edff] dark:hover:bg-[#2c2747] cursor-pointer">
+                                        <svg class="w-[20px] h-[20px]" viewBox="0 0 24 24" fill="#6A4EE9"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5s-3 1.34-3 3 1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5C15 14.17 10.33 13 8 13zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg>
+                                        Creators</a>
+                                    <a *ngIf="!authService.isLoggedIn()" (click)="onLogin()"
+                                        class="flex items-center gap-3 px-3 py-2 rounded-lg no-underline not-italic text-[#282424] dark:text-[#ece9f6] hover:bg-[#f1edff] dark:hover:bg-[#2c2747] cursor-pointer">
+                                        <svg class="w-[20px] h-[20px]" viewBox="0 0 24 24" fill="#6A4EE9"><path d="M11 7 9.6 8.4l2.6 2.6H2v2h10.2l-2.6 2.6L11 17l5-5-5-5zm9 12h-8v2h8c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2h-8v2h8v14z"/></svg>
+                                        Login</a>
+                                    <a *ngIf="!authService.isLoggedIn()" (click)="onSignUp()"
+                                        class="flex items-center gap-3 px-3 py-2 rounded-lg no-underline not-italic text-[#282424] dark:text-[#ece9f6] hover:bg-[#f1edff] dark:hover:bg-[#2c2747] cursor-pointer">
+                                        <svg class="w-[20px] h-[20px]" viewBox="0 0 24 24" fill="#6A4EE9"><path d="M15 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm-9-2V7H4v3H1v2h3v3h2v-3h3v-2H6zm9 4c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+                                        Sign Up</a>
                                     <a *ngIf="authService.isLoggedIn()" (click)="logout()"
-                                        class="block px-4 py-2 text-gray-800 hover:bg-gray-100 cursor-pointer">Logout</a>
+                                        class="flex items-center gap-3 px-3 py-2 rounded-lg no-underline not-italic text-[#d14343] hover:bg-[#fdecec] dark:hover:bg-[#2c2747] cursor-pointer">
+                                        <svg class="w-[20px] h-[20px]" viewBox="0 0 24 24" fill="#d14343"><path d="m17 7-1.41 1.41L18.17 11H8v2h10.17l-2.58 2.58L17 17l5-5-5-5zM4 5h8V3H4c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h8v-2H4V5z"/></svg>
+                                        Logout</a>
                                 </div>
                             </div>
                         </div>
@@ -40,114 +56,106 @@
                 </div>
                 <div class="grid md:grid-cols-2">
                     <div>
-                        <div class="grid gap-8 mt-40 md:mt-64 text-center md:text-left  px-4 md:pl-52">
-                            <h4 class="text-[#6A4EE9] text-4xl md:text-5xl">Start Sharing Your thoughts Today!</h4>
-                            <p class="text-md md:text-xl text-[#828282]">Share your stories, experiences, and thoughts on our
+                        <div class="grid gap-8 mt-40 md:mt-64 text-center md:text-left px-4 md:pl-52">
+                            <h4 class="text-4xl md:text-5xl leading-tight bg-gradient-to-r from-[#6A4EE9] to-[#a78bfa] bg-clip-text text-transparent">Start Sharing Your thoughts Today!</h4>
+                            <p class="text-md md:text-xl text-[#828282] dark:text-[#a09cb8]">Share your stories, experiences, and thoughts on our
                                 easy-to-use platform. Become a part of our blogging community now!</p>
                             <div>
-                                <button class="bg-[#6A4EE9] hover:bg-[#282424] text-white font-bold py-2 px-8 rounded"
+                                <button class="bg-[#6A4EE9] hover:bg-[#282424] text-white font-bold py-3 px-8 rounded-full shadow-md shadow-[#6A4EE9]/30 hover:-translate-y-0.5 transition-all duration-300"
                                     (click)="onNewBlog()">Start blog</button>
                             </div>
-                        
                         </div>
                     </div>
-                    
+
                     <div>
-                        <img  src="../../../assets/images/insert-block-animate.svg"
-                            alt="image" />
+                        <img src="../../../assets/images/insert-block-animate.svg" alt="image" />
                     </div>
                 </div>
-
-
-                <!-- <div class="flex justify-center items-center">
-                    <div class="grid gap-10 mt-64 text-center px-4 md:px-52">
-                        <h4 class="text-[#6A4EE9] text-4xl md:text-6xl">Start Sharing Your thoughts Today!</h4>
-                        <p class="text-xl md:text-2xl text-[#828282]">With Vichar, you have the power to influence and
-                            inspire. Share your stories, experiences, and thoughts on our
-                            easy-to-use platform. Become a part of our blogging community now!</p>
-                        <div>
-                            <button class="bg-[#6A4EE9] hover:bg-[#282424] text-white font-bold py-2 px-4 rounded"
-                                (click)="onNewBlog()">Start blog</button>
-                        </div>
-
-                    </div>
-
-                </div> -->
             </div>
-
-
         </div>
-        <div class="max-w-[1330px] m-auto ">
+
+        <div class="max-w-[1330px] m-auto">
+            <div *ngIf="!isSkeleton && blogsData?.length" class="px-4 md:px-0 mt-12 flex items-end justify-between">
+                <h3 class="text-[#282424] dark:text-[#ece9f6]">Latest stories</h3>
+                <p class="text-[#828282] dark:text-[#a09cb8]">Page {{ currentPage }}</p>
+            </div>
 
             <app-skeleton-loader *ngIf="isSkeleton"></app-skeleton-loader>
 
-            <div *ngIf="!isSkeleton" class="grid md:grid-cols-3 gap-8 px-4 md:mt-11 md:px-0">
+            <div *ngIf="!isSkeleton" class="grid md:grid-cols-3 gap-8 px-4 md:px-0">
                 <ng-container *ngFor="let blog of blogsData;let i=index">
-                    <div class="hover:scale-105 hover:ease-in hover:duration-300  cursor-pointer grid gap-4 border border-[#feeae] rounded-[2px] p-2 mt-8"
+                    <!-- first post on page 1 is shown as a wide featured card -->
+                    <div *ngIf="i === 0 && currentPage === 1"
+                        class="group md:col-span-3 cursor-pointer grid md:grid-cols-2 bg-white dark:bg-[#1b1830] border border-[#eee9ff] dark:border-[#2c2747] rounded-2xl overflow-hidden mt-8 shadow-sm hover:shadow-xl hover:shadow-[#6A4EE9]/10 transition-all duration-300"
                         (click)="OnNavigate(blog._id)">
-                        <div class="cursor-pointer">
-                            <img *ngIf="blog.images[0]" class="object-cover h-[200px] w-full rounded-[2px] "
-                                [src]="blog.images[0]" alt="image" />
-                            <img *ngIf="!blog.images[0]" class=" h-[200px] w-full rounded-[2px] "
-                                src="../../../assets/images/vicharpage.png" alt="image" />
-
+                        <div class="overflow-hidden">
+                            <img [src]="blog.images[0] || '../../../assets/images/vicharpage.png'"
+                                class="object-cover h-[240px] md:h-[360px] w-full group-hover:scale-105 transition-transform duration-500" alt="image" />
                         </div>
-                        <div class="p-2 md:w-96">
-                            <button
-                                class="bg-[#edf2f7] mb-4 font-bold text-[#7993a8] px-2 py-1 rounded-[5px]">{{blog.type}}</button>
-                            <p class="cursor-pointer text-2xl font-bold mb-2 text-[#282424]">{{blog.title}}</p>
-                            <div class="max-h-[70px] textEllipse  mb-4 text-ellipsis overflow-hidden">{{blog.subtitle}}
+                        <div class="p-6 md:p-10 flex flex-col justify-center">
+                            <div class="flex items-center gap-2 mb-4">
+                                <span class="bg-[#6A4EE9] text-white text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full">Featured</span>
+                                <span class="bg-[#f1edff] dark:bg-[#2c2747] text-sm font-semibold text-[#6A4EE9] dark:text-[#b9a8ff] px-3 py-1 rounded-full">{{blog.type}}</span>
                             </div>
-                            <div class="flex gap-2 text-[#747474] items-center">
-                                <img *ngIf="blog.userDetails.profilePicture" [src]="blog.userDetails.profilePicture"
-                                    class="w-[30px]  h-[30px] rounded-[50%] border-[1px] border-[#e9e9e9]" />
-                                <svg *ngIf="!blog.userDetails.profilePicture"
-                                    class="w-[30px] h-[30px] fill-[#7993a8]  cursor-pointer">
-                                    <use href="../../../assets/images/account-circle.svg#account"></use>
-                                </svg>
-                                <p>{{blog.userDetails.name | titlecase}}</p>
-                                <svg class="w-[30px] h-[30px] fill-[#6A4EE9] cursor-pointer hover:fill-[#282424]">
-                                    <use href="../../../assets/images/circle-small.svg#circleSmall"></use>
-                                </svg>
-                                <p>{{blog.timeStamp | date}}</p>
+                            <p class="text-3xl md:text-4xl font-bold mb-3 leading-tight text-[#282424] dark:text-[#ece9f6] group-hover:text-[#6A4EE9] transition-colors">{{blog.title}}</p>
+                            <div class="textEllipse text-lg text-[#5f5f5f] dark:text-[#a09cb8] mb-6">{{blog.subtitle}}</div>
+                            <ng-container *ngTemplateOutlet="author; context: { $implicit: blog }"></ng-container>
+                        </div>
+                    </div>
+
+                    <div *ngIf="!(i === 0 && currentPage === 1)"
+                        class="group cursor-pointer flex flex-col bg-white dark:bg-[#1b1830] border border-[#eee9ff] dark:border-[#2c2747] rounded-xl overflow-hidden mt-8 shadow-sm hover:shadow-xl hover:shadow-[#6A4EE9]/10 hover:-translate-y-1 transition-all duration-300"
+                        (click)="OnNavigate(blog._id)">
+                        <div class="relative overflow-hidden">
+                            <img [src]="blog.images[0] || '../../../assets/images/vicharpage.png'"
+                                class="object-cover h-[200px] w-full group-hover:scale-105 transition-transform duration-500" alt="image" />
+                            <span class="absolute top-3 left-3 bg-white/90 dark:bg-[#1b1830]/90 backdrop-blur text-xs font-semibold text-[#6A4EE9] dark:text-[#b9a8ff] px-3 py-1 rounded-full">{{blog.type}}</span>
+                        </div>
+                        <div class="p-5 flex flex-col flex-1">
+                            <p class="text-xl font-bold mb-2 text-[#282424] dark:text-[#ece9f6] group-hover:text-[#6A4EE9] transition-colors">{{blog.title}}</p>
+                            <div class="max-h-[70px] textEllipse text-[#5f5f5f] dark:text-[#a09cb8] mb-5">{{blog.subtitle}}</div>
+                            <div class="mt-auto pt-4 border-t border-[#f1edff] dark:border-[#2c2747]">
+                                <ng-container *ngTemplateOutlet="author; context: { $implicit: blog }"></ng-container>
                             </div>
                         </div>
-
                     </div>
                 </ng-container>
             </div>
-            <div *ngIf="blogsData.length>=9" class="pagination mt-8 flex justify-center items-center gap-4">
+
+            <ng-template #author let-blog>
+                <div class="flex gap-3 items-center text-sm text-[#747474] dark:text-[#a09cb8]">
+                    <img *ngIf="blog.userDetails.profilePicture" [src]="blog.userDetails.profilePicture"
+                        class="w-[36px] h-[36px] rounded-full object-cover border border-[#e9e9e9] dark:border-[#2c2747]" />
+                    <svg *ngIf="!blog.userDetails.profilePicture" class="w-[36px] h-[36px] fill-[#7993a8]">
+                        <use href="../../../assets/images/account-circle.svg#account"></use>
+                    </svg>
+                    <div class="leading-tight">
+                        <p class="font-semibold text-[#282424] dark:text-[#ece9f6]">{{blog.userDetails.name | titlecase}}</p>
+                        <p>{{blog.timeStamp | date}} · {{blog.description | readTime}}</p>
+                    </div>
+                </div>
+            </ng-template>
+
+            <div *ngIf="blogsData.length>=9" class="pagination mt-10 flex justify-center items-center gap-4 dark:text-[#cfc9e8]">
                 <button (click)="onPrevPage()" [disabled]="currentPage === 1"
-                    class="px-4 py-2 bg-gray-300 rounded hover:bg-gray-400 cursor-pointer">Previous</button>
+                    class="px-5 py-2 rounded-full border border-[#6A4EE9] text-[#6A4EE9] dark:text-[#b9a8ff] hover:bg-[#6A4EE9] hover:text-white transition-colors cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:bg-transparent disabled:hover:text-[#6A4EE9]">Previous</button>
                 <span>Page {{ currentPage }} of {{ totalPages }}</span>
                 <button (click)="onNextPage()" [disabled]="currentPage === totalPages"
-                    class="px-4 py-2 bg-gray-300 rounded hover:bg-gray-400 cursor-pointer">Next</button>
+                    class="px-5 py-2 rounded-full border border-[#6A4EE9] text-[#6A4EE9] dark:text-[#b9a8ff] hover:bg-[#6A4EE9] hover:text-white transition-colors cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:bg-transparent disabled:hover:text-[#6A4EE9]">Next</button>
             </div>
-
-
         </div>
-        <div class="" *ngIf="blogsData.length!==0">
+
+        <div *ngIf="blogsData.length!==0">
             <div class="flex justify-center items-center m-auto mt-32">
                 <div>
-                    <h2 class="text-center md:text-5xl">Our Creators</h2>
+                    <h2 class="text-center md:text-5xl text-[#282424] dark:text-[#ece9f6]">Our Creators</h2>
                     <app-creators [isBlogdashboard]="isBlogdashboard"></app-creators>
-                    <p class="text-xl text-[#6A4EE9] cursor-pointer text-center hover:text-[#282424]"
+                    <p class="mt-6 text-xl font-semibold text-[#6A4EE9] dark:text-[#b9a8ff] cursor-pointer text-center hover:text-[#282424] transition-colors"
                         (click)="onCreators()">View More</p>
                 </div>
-
             </div>
-
         </div>
-        <div class="bg-[#faf8ff] mt-20">
-            <div class="md:flex justify-between text-center  md:px-28 py-14">
-                <img (click)="onBlogPage()" src="../../../assets/images/vichar.png"
-                    class="h-[30px] cursor-pointer  md:mx-0 mx-32">
-                <p class="text-center md:mt-0 mt-3">© 2024 by Vichar. All rights reserved.</p>
 
-            </div>
-
-
-        </div>
+        <app-footer></app-footer>
     </div>
-
 </div>

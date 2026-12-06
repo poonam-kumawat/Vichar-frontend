@@ -2,12 +2,20 @@
 
 
 
-<div class="md:w-[1330px] px-4 mx-auto mb-10" [ngClass]="!isBlogdashboard?'mt-60':'mt-40'">
+<div *ngIf="!isBlogdashboard" class="md:w-[1330px] px-4 mx-auto mt-24">
+    <button type="button" (click)="onGoHome()"
+        class="flex items-center gap-1 pl-2 pr-4 py-1.5 rounded-full text-[#282424] dark:text-[#ece9f6] hover:bg-[#f1edff] dark:hover:bg-[#2c2747] transition-colors">
+        <svg class="w-[24px] h-[24px] fill-[#6A4EE9]">
+            <use href="../../../assets/images/arrow-left.svg#arrow"></use>
+        </svg>Back to home</button>
+</div>
+
+<div class="md:w-[1330px] px-4 mx-auto mb-10" [ngClass]="!isBlogdashboard?'mt-32':'mt-40'">
     <app-creator-skeleton *ngIf="noCreatorSkeleton"></app-creator-skeleton>
 
     <div *ngIf="!noCreatorSkeleton" class="grid md:grid-cols-4 gap-x-8 gap-y-32">
         <div class="" *ngFor="let item of creators">
-            <div class="border  max-h-[250px] border-gray-300 rounded-lg p-4 relative cursor-pointer hover:border-[#6A4EE9]"
+            <div class="border max-h-[250px] border-[#eee9ff] bg-white dark:bg-[#1b1830] dark:border-[#2c2747] rounded-2xl p-4 relative cursor-pointer shadow-sm hover:border-[#6A4EE9] hover:shadow-xl hover:shadow-[#6A4EE9]/10 transition-all duration-300"
                 (click)="onCreatorDetails(item._id)">
                 <div class="absolute -top-28 right-0 left-0 bottom-0">
                     <img *ngIf="item.profilePicture" [src]="item.profilePicture"
@@ -17,14 +25,14 @@
                         <use href="../../../assets/images/account-circle.svg#account"></use>
                     </svg>
                 </div>
-                <div class="mt-20 border-t flex items-center justify-center">
+                <div class="mt-20 border-t dark:border-[#2c2747] flex items-center justify-center">
                     <div class="mt-6">
-                        <p class="text-lg font-semibold text-center">&#64;{{ item.name }}</p>
-                        <p class="text-lg font-semibold text-center">Hey I'm {{ item.name }}</p>
+                        <p class="text-lg font-semibold text-center text-[#6A4EE9] dark:text-[#b9a8ff]">&#64;{{ item.name }}</p>
+                        <p class="text-lg font-semibold text-center dark:text-[#ece9f6]">Hey I'm {{ item.name }}</p>
                         <p
-                            class="text-gray-600 mt-2 text-center whitespace-nowrap text-ellipsis overflow-hidden w-[16rem]">
+                            class="text-gray-600 dark:text-[#a09cb8] mt-2 text-center whitespace-nowrap text-ellipsis overflow-hidden w-[16rem]">
                             {{ item.about }}</p>
-                        <p class="text-gray-600 mt-2 text-center flex justify-center items-center gap-2"><svg
+                        <p class="text-gray-600 dark:text-[#a09cb8] mt-2 text-center flex justify-center items-center gap-2"><svg
                                 class="w-[18px] h-[18px] fill-gray-600 mt-1 cursor-pointer">
                                 <use href="../../../assets/images/calendar.svg#cal"></use>
                             </svg>{{item.timeStamp | date}}</p>
@@ -35,3 +43,5 @@
         </div>
     </div>
 </div>
+
+<app-footer *ngIf="!isBlogdashboard"></app-footer>

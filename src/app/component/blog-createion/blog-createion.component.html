@@ -5,6 +5,11 @@
 <div class="blogCreation">
   <div class="md:max-w-[1330px] mx-auto mt-24 p-2 md:p-8">
     <div class="grid md:mx-40 gap-4">
+      <button type="button" (click)="onGoHome()"
+        class="w-fit flex items-center gap-1 pl-2 pr-4 py-1.5 mb-2 rounded-full text-[#282424] dark:text-[#ece9f6] hover:bg-[#f1edff] dark:hover:bg-[#2c2747] transition-colors">
+        <svg class="w-[24px] h-[24px] fill-[#6A4EE9]">
+          <use href="../../../assets/images/arrow-left.svg#arrow"></use>
+        </svg>Back to home</button>
       <div class="relative inline-block md:w-80">
         <div class="border-2 border-[#ddd] rounded-[5px] p-2 cursor-pointer" (click)="toggleDropdown()">
           <span>{{ SelectedValue || 'Select an option' }}</span>

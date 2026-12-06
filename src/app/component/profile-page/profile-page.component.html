@@ -3,8 +3,15 @@
 
 <div class="flex justify-center items-center">
     <div class="w-full max-w-[1200px] space-y-8">
+        <div class="px-4 mt-24">
+            <button type="button" (click)="onGoHome()"
+                class="flex items-center gap-1 pl-2 pr-4 py-1.5 rounded-full text-[#282424] dark:text-[#ece9f6] hover:bg-[#f1edff] dark:hover:bg-[#2c2747] transition-colors">
+                <svg class="w-[24px] h-[24px] fill-[#6A4EE9]">
+                    <use href="../../../assets/images/arrow-left.svg#arrow"></use>
+                </svg>Back to home</button>
+        </div>
         <app-profile-skeleton *ngIf="isloading"></app-profile-skeleton>
-        <div *ngIf="!isloading" class="grid px-4 md:flex gap-10 mt-32">
+        <div *ngIf="!isloading" class="grid px-4 md:flex gap-10 mt-6">
             <!-- Left Column: Profile Section -->
             <div class="bg-[#fff] md:w-[30%] h-[100%] shadow-md rounded-[5px] p-6 md:sticky  md:top-[20%]">
                 <div *ngFor="let item of profileDetails">

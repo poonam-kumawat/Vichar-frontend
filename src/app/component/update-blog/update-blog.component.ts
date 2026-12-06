@@ -13,6 +13,7 @@ import { HttpClient } from '@angular/common/http';
 import { AuthService } from '../../service/auth.service';
 import { AutoResizeDirective } from '../../directives/auto-resize.directive';
 import { BlogSkeletonComponent } from '../skeleton/blog-skeleton/blog-skeleton.component';
+import { ReadTimePipe } from '../../pipes/read-time.pipe';
 Quill.register('modules/imageHandler', ImageHandler);
 
 @Component({
@@ -26,6 +27,7 @@ Quill.register('modules/imageHandler', ImageHandler);
     HeaderBlogComponent,
     AutoResizeDirective,
     BlogSkeletonComponent,
+    ReadTimePipe,
   ],
   templateUrl: './update-blog.component.html',
   styleUrl: './update-blog.component.css',

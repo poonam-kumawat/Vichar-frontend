@@ -4,11 +4,12 @@ import { HeaderBlogComponent } from '../header-blog/header-blog.component';
 import { SharedService } from '../../service/shared.service';
 import { Router } from '@angular/router';
 import { CreatorSkeletonComponent } from '../skeleton/creator-skeleton/creator-skeleton.component';
+import { FooterComponent } from '../footer/footer.component';
 
 @Component({
   selector: 'app-creators',
   standalone: true,
-  imports: [CommonModule, HeaderBlogComponent, CreatorSkeletonComponent],
+  imports: [CommonModule, HeaderBlogComponent, CreatorSkeletonComponent, FooterComponent],
   templateUrl: './creators.component.html',
   styleUrl: './creators.component.css',
 })
@@ -33,6 +34,9 @@ export class CreatorsComponent implements OnInit {
        this.noCreatorSkeleton = true;
     }
   );
+  }
+  onGoHome() {
+    this.router.navigate(['/']);
   }
   onCreatorDetails(id: any) {
     this.router.navigate([`/profile`, id]);

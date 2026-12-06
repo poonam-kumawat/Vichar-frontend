@@ -81,6 +81,9 @@ export class ProfilePageComponent implements OnInit {
       this.onhandleProfile();
     });
   }
+  onGoHome() {
+    this.router.navigate(['/']);
+  }
   OnNavigate(id: any) {
     this.router.navigate([`/update`, id]);
   }
